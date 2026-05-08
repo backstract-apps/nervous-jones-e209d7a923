@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nervous-jones-e209d7a923-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-201950-coll-a5542a9d865042b78c0f7b3eb0b72d5e/ # e.g. /infallible-naveen-... nervous-jones-e209d7a923/
+  scaleTargetRef:
+    name: nervous-jones-e209d7a923-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nervous-jones-e209d7a923-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
